@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(?:config|database|src|tests)/ - [F,L]
+    RewriteRule ^(?:composer\.json|composer\.lock|phpunit\.xml|\.env(?:\..*)?)$ - [F,L,NC]
+
+    RewriteBase /a-n-design.co.jp/reservation/
+
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
